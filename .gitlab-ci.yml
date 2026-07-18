@@ -1,0 +1,33 @@
+stages:
+  - build
+  - test
+  - scan
+
+variables:
+  IMAGE_TAG: "$CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA"
+  DOCKER_HOST: tcp://localhost:2375
+  DOCKER_TLS_CERTDIR: ""
+
+build:
+  stage: build
+  script:
+    - docker build -t $IMAGE_TAG ./app
+    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+    - docker push $IMAGE_TAG
+  tags:
+    - shell
+
+helm_lint:
+  stage: test
+  script:
+    - helm lint ./chart
+  tags:
+    - shell
+
+trivy_scan:
+  stage: scan
+  script:
+    - which trivy || (curl -sfL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh | sh -s -- -b /usr/local/bin)
+    - trivy image --severity HIGH,CRITICAL --exit-code 0 $IMAGE_TAG
+  tags:
+    - shell
