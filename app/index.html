@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Plateforme GitOps Observable</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+  }
+  .card {
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px;
+    padding: 50px 60px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    max-width: 600px;
+  }
+  .badge {
+    display: inline-block;
+    background: linear-gradient(90deg, #22c55e, #16a34a);
+    color: #fff;
+    padding: 6px 18px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    margin-bottom: 20px;
+  }
+  h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+    background: linear-gradient(90deg, #60a5fa, #a78bfa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  p.subtitle {
+    color: #94a3b8;
+    margin-bottom: 30px;
+    font-size: 15px;
+  }
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    text-align: left;
+    margin-top: 20px;
+  }
+  .info-item {
+    background: rgba(255,255,255,0.04);
+    border-radius: 10px;
+    padding: 12px 16px;
+    border-left: 3px solid #60a5fa;
+  }
+  .info-label {
+    font-size: 11px;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .info-value {
+    font-size: 15px;
+    font-weight: 600;
+    margin-top: 4px;
+  }
+  .footer {
+    margin-top: 30px;
+    font-size: 12px;
+    color: #64748b;
+  }
+  .icon { font-size: 48px; margin-bottom: 15px; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="icon">🚀</div>
+    <div class="badge">● DÉPLOYÉ VIA GITOPS</div>
+    <h1>Plateforme GitOps Observable</h1>
+    <p class="subtitle">Cluster Kubernetes à 3 nœuds — Livraison automatisée</p>
+
+    <div class="info-grid">
+      <div class="info-item">
+        <div class="info-label">Étudiant</div>
+        <div class="info-value">Cheikh Ahmed<br>Mohamed Ahmed</div>
+      </div>
+      <div class="info-item">
+        <div class="info-label">Version</div>
+        <div class="info-value">v1.0.0</div>
+      </div>
+      <div class="info-item">
+        <div class="info-label">Orchestration</div>
+        <div class="info-value">Kubernetes</div>
+      </div>
+      <div class="info-item">
+        <div class="info-label">GitOps</div>
+        <div class="info-value">Argo CD</div>
+      </div>
+    </div>
+
+    <div class="footer">
+      Build automatisé • Scanné • Observé avec Prometheus &amp; Grafana
+    </div>
+  </div>
+</body>
+</html>
